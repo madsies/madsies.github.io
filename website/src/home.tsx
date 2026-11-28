@@ -16,22 +16,17 @@ export default function Home()
 {
     return (
         <Box sx={{ p: 4, minHeight: '100vh', maxWidth:SITE_CONFIG.MAX_WIDTH_PX, mx: 'auto', }}>
-        <Box sx={{display:"flex", flexDirection:"row", gap:1,  
+        <Box sx={{display:"flex", flexDirection:{xs:"column", sm:"column", md:"row"}, gap:1,  
         }}>
-          <Box sx={{
-              display: "flex",  flexDirection: "column",
-              alignItems: "flex-start",gap: 2, maxWidth: 600,
-            }}>
-              <InfoBox
-                colour={"rose"}
-                offset={2}
+          <Box sx={{display: "flex",  flexDirection: "column",alignItems: "flex-start",gap: 2}}>
+              <InfoBox colour={"rose"} offset={2}
                 sx={{
                   width: "fit-content",
                   transform: "rotate(-1.75deg)",
                   mb: 1,
                 }}
               >
-                <Typography variant="h6" fontWeight="bold">
+                <Typography variant="h6" fontWeight="bold" maxWidth={600}>
                   BY STUDENTS’ UNIONS, FOR STUDENTS’ UNIONS
                 </Typography>
               </InfoBox>
@@ -61,16 +56,17 @@ export default function Home()
               </Box>
             </Box>
 
-          <Box sx={{display:"flex", flexDirection:"column", width:"45%", gap:1}}>
+          <Box sx={{display:"flex", flexDirection:"column", width:{xs:"100%", sm:"100%", md:"50%"}, gap:1, mb:2}}>
             <KeyStatsCard/>
-            <Box sx={{display:"flex", flexDirection:"row", width:"120%", transform:"translate(-10%, -10%)", gap:1}}> 
-              <InfoBox colour="lavender" sx={{display:{xs: "none", sm:"none", md:"block"}, width:"100%", transform: "rotate(2.5deg)"}}>
+            <Box sx={{display:"flex", flexDirection:"row", width:{xs:"100%", sm:"100%", md:"120%"},
+             transform:{xs:"", sm:"", md:"translate(-10%, -10%)"}, gap:1}}> 
+              <InfoBox colour="lavender" sx={{width:"100%", transform: "rotate(2.5deg)"}}>
                 <Typography variant='body2'>
                   "This is the first time in <b>my 5 years</b> at Northampton that I’ve seen such a well organised and information full Welcome page."
                 </Typography>
                 <Typography variant="subtitle2">- University of Northampton SU</Typography>
               </InfoBox>
-              <InfoBox colour="butter" sx={{width:{xs:"100%", sm:"100%", md:"50%"}, transform: "rotate(-3deg);"}}>
+              <InfoBox colour="butter" sx={{width:"50%", transform: "rotate(-3deg);"}}>
                 <Typography>Trusted by <b>over 20</b> Student Unions</Typography>
               </InfoBox>
             </Box>
