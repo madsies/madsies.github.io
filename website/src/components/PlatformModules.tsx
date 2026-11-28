@@ -127,7 +127,7 @@ export default function PlatformModules() {
             </Box>
 
             <Box>
-              <NeoButton label="Learn more →" onClick={() => {}} />
+              <NeoButton label="Learn more →" aria-label={`Explore ${mod.title} module`} onClick={() => {}} />
             </Box>
           </InfoBox>
         ))}

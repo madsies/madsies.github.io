@@ -2,6 +2,18 @@
 body
 {
   font-family: "Outfit, sans-serif";
-
 }
 
+/* Accessibility for reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
