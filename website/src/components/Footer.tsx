@@ -55,7 +55,10 @@ export default function Footer() {
             Modules
           </Typography>
           <Typography variant="caption" fontWeight={700} sx={{ cursor: "pointer" }}>
-            Case Studies
+            EULA
+          </Typography>
+          <Typography variant="caption" fontWeight={700} sx={{ cursor: "pointer" }}>
+            Privacy Policy
           </Typography>
           <Typography variant="caption" fontWeight={700} sx={{ cursor: "pointer" }}>
             Accessibility

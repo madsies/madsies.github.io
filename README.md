@@ -1,5 +1,17 @@
 
-<b>Link To Figma Prototype [Here](https://www.figma.com/proto/S7kUS2Rpgldsf3NB3huiqC/Untitled?timeline=keyframe&node-id=11-119&p=f&t=WYVB0RumcRzgqLuy-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)</b>
+<b>Link To Figma Prototype [Here](https://www.figma.com/proto/S7kUS2Rpgldsf3NB3huiqC/Untitled?timeline=keyframe&node-id=11-119&p=f&t=Ty9JkB9W2BKiZTfs-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)</b>
+
+## Some images for the prototype, the link is a much better viewing experience, with mobile on the 2nd page
+
+#### Initial Load
+![](PrototypeScreenshots/1.png)
+
+#### Bento-Box Modules
+![](PrototypeScreenshots/2.png)
+
+#### Why sums Stacked Section
+![](PrototypeScreenshots/3.png)
+
 
 ## Key Design Notes:
 

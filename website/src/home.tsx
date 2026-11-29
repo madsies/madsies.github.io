@@ -49,7 +49,7 @@ export default function Home()
                   sx={{ width: "fit-content" }}
                 />
                 <NeoButton
-                  label="Book a Demo"
+                  label="Get In Touch"
                   onClick={() => {}}
                   sx={{ width: "fit-content" }}
                 />

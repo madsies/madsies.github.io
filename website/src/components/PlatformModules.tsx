@@ -17,7 +17,7 @@ export default function PlatformModules() {
       title: "Democracy & Elections",
       tag: "HIGH TURNOUT",
       description:
-        "Run secure STV and FPTP campus elections, referenda, and AGM voting with real-time turnout tracking.",
+        "Run secure campus elections of different formats, referenda, and AGM voting with real-time turnout tracking.",
       colour: "mint",
       span: 2,
     },

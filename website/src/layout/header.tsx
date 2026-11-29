@@ -11,6 +11,8 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemText from "@mui/material/ListItemText";
 import Brightness4Icon from "@mui/icons-material/Brightness4";
 import Brightness7Icon from "@mui/icons-material/Brightness7";
+import TwitterIcon from "@mui/icons-material/Twitter";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import MenuIcon from "@mui/icons-material/Menu";
 import { useTheme } from "@mui/material/styles";
 import { useColorMode } from "../contexts/themeContext";
@@ -35,9 +37,23 @@ export default function Header() {
   // Smooth scroll to sections on the homepage, or link to external/sub-pages
   const navItems: NavItem[] = [
     { label: "Modules", targetId: "modules" },
-    { label: "Why SUMS", targetId: "why-sums" },
     { label: "Testimonials", targetId: "testimonials" },
+    { label: "Why SUMS", targetId: "why-sums" },
+    { label: "The Team", href: "https://sums.digital/" },
     { label: "Join Us", href: "https://sums.digital/" },
+  ];
+
+  const socialLinks = [
+    {
+      label: "SUMS on Twitter",
+      href: "https://twitter.com/sums_digital",
+      icon: <TwitterIcon fontSize="small" />,
+    },
+    {
+      label: "SUMS on LinkedIn",
+      href: "https://www.linkedin.com/company/sums-digital/",
+      icon: <LinkedInIcon fontSize="small" />,
+    },
   ];
 
   const handleNavClick = (item: NavItem) => {
@@ -51,6 +67,15 @@ export default function Header() {
     } else if (item.href) {
       window.open(item.href, "_blank", "noopener,noreferrer");
     }
+  };
+
+  const iconBtnStyle = {
+    color: "#ffffff",
+    border: `2px solid ${borderColor}`,
+    borderRadius: 1.5,
+    bgcolor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.2)",
+    transition: "all 0.15s ease",
+    "&:hover": { bgcolor: "primary.main",color: "#000000",transform: "translate(-1px, -1px)",},
   };
 
   return (
@@ -69,8 +94,8 @@ export default function Header() {
         <Toolbar sx={{ height: 84, px: 0 }}>
           <Box
             sx={{
-              width: "100%",maxWidth: SITE_CONFIG.MAX_WIDTH_PX,
-              mx: "auto", px: { xs: 2, md: 4 },
+              width: "100%", maxWidth: SITE_CONFIG.MAX_WIDTH_PX,
+              mx: "auto",px: { xs: 2, md: 4 },
               display: "flex",alignItems: "center",
               justifyContent: "space-between",
             }}
@@ -80,11 +105,7 @@ export default function Header() {
               sx={{ cursor: "pointer", display: "flex", alignItems: "center" }}
             >
               <InfoBox sx={{ p: "4px", display: "flex", alignItems: "center" }}>
-                <img
-                  src="sums.jpg"
-                  alt="SUMS Logo"
-                  style={{ height: 54, display: "block" }}
-                />
+                <img src="sums.jpg" alt="SUMS Logo"style={{ height: 54, display: "block" }}/>
               </InfoBox>
             </Box>
 
@@ -92,7 +113,7 @@ export default function Header() {
               sx={{
                 display: { xs: "none", md: "flex" },
                 alignItems: "center",
-                gap: 1.5,
+                gap: 1.25,
               }}
             >
               {navItems.map((item) => (
@@ -100,15 +121,11 @@ export default function Header() {
                   key={item.label}
                   onClick={() => handleNavClick(item)}
                   sx={{
-                    color: "#ffffff", fontWeight: 700,fontSize: "0.95rem",
-                    textTransform: "none", px: 2,  py: 1, borderRadius: 1.5,
-                    border: "2px solid transparent",
-                    transition: "all 0.15s ease",
-                    "&:hover": {
-                      bgcolor: "rgba(255, 255, 255, 0.12)",
-                      border: `2px solid ${borderColor}`,
-                      transform: "translate(-1px, -1px)",
-                    },
+                    color: "#ffffff", fontWeight: 700,
+                    fontSize: "0.95rem", textTransform: "none", px: 1.75, py: 1,
+                    borderRadius: 1.5, border: "2px solid transparent", transition: "all 0.15s ease",
+                    "&:hover": { bgcolor: "rgba(255, 255, 255, 0.12)", border: `2px solid ${borderColor}`,
+                      transform: "translate(-1px, -1px)",},
                   }}
                 >
                   {item.label}
@@ -118,48 +135,46 @@ export default function Header() {
               <NeoButton
                 label="Get in Touch"
                 onClick={() => handleNavClick({ label: "Get in Touch", targetId: "footer" })}
-                sx={{ ml: 1 }}
+                sx={{ ml: 0.5 }}
               />
 
               <IconButton
                 onClick={toggleColorMode}
                 aria-label="Toggle light and dark theme"
-                sx={{
-                  ml: 1, color: "#ffffff",
-                  border: `2px solid ${borderColor}`, borderRadius: 1.5,
-                  bgcolor: isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.2)",
-                  "&:hover": {
-                    bgcolor: "primary.main",
-                    color: "#000000",
-                  },
-                }}
+                sx={{ ml: 0.5, ...iconBtnStyle }}
               >
-                {isDark ? <Brightness7Icon /> : <Brightness4Icon />}
+                {isDark ? <Brightness7Icon fontSize="small" /> : <Brightness4Icon fontSize="small" />}
               </IconButton>
+
+              {/* Social links  */}
+              {socialLinks.map((social) => (
+                <IconButton
+                  key={social.label}
+                  component="a"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  sx={iconBtnStyle}
+                >
+                  {social.icon}
+                </IconButton>
+              ))}
             </Box>
 
-            {/* Mobile Controls */}
             <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center", gap: 1 }}>
               <IconButton
                 onClick={toggleColorMode}
                 aria-label="Toggle theme"
-                sx={{
-                  color: "#ffffff",
-                  border: `2px solid ${borderColor}`,
-                  borderRadius: 1.5,
-                }}
+                sx={iconBtnStyle}
               >
-                {isDark ? <Brightness7Icon /> : <Brightness4Icon />}
+                {isDark ? <Brightness7Icon fontSize="small" /> : <Brightness4Icon fontSize="small" />}
               </IconButton>
 
               <IconButton
                 onClick={() => setMobileOpen(true)}
                 aria-label="Open navigation menu"
-                sx={{
-                  color: "#ffffff",
-                  border: `2px solid ${borderColor}`,
-                  borderRadius: 1.5,
-                }}
+                sx={iconBtnStyle}
               >
                 <MenuIcon />
               </IconButton>
@@ -175,10 +190,8 @@ export default function Header() {
         onClose={() => setMobileOpen(false)}
         PaperProps={{
           sx: {
-            width: 260,
-            bgcolor: "background.default",
-            borderLeft: `2px solid ${borderColor}`,
-            p: 2,
+            width: 260, bgcolor: "background.default",
+            borderLeft: `2px solid ${borderColor}`, p: 2,
           },
         }}
       >
@@ -206,6 +219,26 @@ export default function Header() {
               onClick={() => handleNavClick({ label: "Get in Touch", targetId: "footer" })}
               sx={{ width: "100%" }}
             />
+          </Box>
+          <Box sx={{ display: "flex", gap: 1.5, mt: 2, justifyContent: "center" }}>
+            {socialLinks.map((social) => (
+              <IconButton
+                key={social.label}
+                component="a"
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                sx={{
+                  color: "text.primary",
+                  border: `2px solid ${borderColor}`,
+                  borderRadius: 1.5,
+                  boxShadow: `2px 2px 0px ${borderColor}`,
+                }}
+              >
+                {social.icon}
+              </IconButton>
+            ))}
           </Box>
         </List>
       </Drawer>

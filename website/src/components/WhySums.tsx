@@ -55,7 +55,7 @@ export default function WhySumsSection() {
           </Typography>
 
           <Typography variant="body1" sx={{ opacity: 0.85, mb: 2 }}>
-            Generic CRM and ticketing platforms force unions into rigid corporate workflows. SUMS adapts to democratic governance, student-led committees, and complex campus venues out of the box.
+            SUMS has a plethora of features which bring you closer to the heart of your membership. Each module is intelligently linked to allow your organisation to be as effective as possible.
           </Typography>
 
           <NeoButton label="Learn More" onClick={() => {}}/>

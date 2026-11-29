@@ -28,6 +28,9 @@ export default function Partners() {
     { name: "Loughborough Students' Union", logoUrl: "https://sassets.sumsmanagement.com/web/logos/lsu-logo.jpg" },
     { name: "Sussex Union", logoUrl: "https://cdn.sums.digital/sums-website/folders/sussex-logo.jpg" },
     { name: "Sheffield Students' Union", logoUrl: "https://sassets.sumsmanagement.com/web/logos/sheffield.jpg" },
+    { name: "University of York Students' Union", logoUrl: "https://assets-cdn.sums.digital/LN/website-assets/sums/york_su_new_logo.png"},
+    { name: "York St John Students' Union", logoUrl: "https://sassets.sumsmanagement.com/web/logos/yorkstjohn.jpg"},
+    { name: "Hull University Union", logoUrl: "https://sassets.sumsmanagement.com/web/logos/hullupdated.jpg"},
   ];
 
   const repeatedPartners = [...universities, ...universities];
