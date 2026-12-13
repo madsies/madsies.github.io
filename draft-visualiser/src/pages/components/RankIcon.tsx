@@ -42,7 +42,7 @@ export const RankIcon = ({ rank, small }: RankProps) => {
         return <Avatar variant="square" src="/ranks/Badge_4_Platinum.webp" sx={{width:width, height:height}}/>;
     }
 
-    if (rankLower.startsWith("emerlad")) {
+    if (rankLower.startsWith("emerald")) {
         return <Avatar variant="square" src="/ranks/Badge_5_Emerald.webp" sx={{width:width, height:height}}/>;
     }
 
