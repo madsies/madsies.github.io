@@ -42,20 +42,24 @@ export const RankIcon = ({ rank, small }: RankProps) => {
         return <Avatar variant="square" src="/ranks/Badge_4_Platinum.webp" sx={{width:width, height:height}}/>;
     }
 
+    if (rankLower.startsWith("emerlad")) {
+        return <Avatar variant="square" src="/ranks/Badge_5_Emerald.webp" sx={{width:width, height:height}}/>;
+    }
+
     if (rankLower.startsWith("diamond")) {
-        return <Avatar variant="square" src="/ranks/Badge_5_Diamond.webp" sx={{width:width, height:height}}/>;
+        return <Avatar variant="square" src="/ranks/Badge_6_Diamond.webp" sx={{width:width, height:height}}/>;
     }
 
     if (rankLower.startsWith("master")) {
-        return <Avatar variant="square" src="/ranks/Badge_6_Master.webp" sx={{width:width, height:height}}/>;
+        return <Avatar variant="square" src="/ranks/Badge_7_Master.webp" sx={{width:width, height:height}}/>;
     }
 
     if (rankLower.startsWith("grandmaster")) {
-        return <Avatar variant="square" src="/ranks/Badge_7_Grandmaster.webp" sx={{width:width, height:height}}/>;
+        return <Avatar variant="square" src="/ranks/Badge_8_Grandmaster.webp" sx={{width:width, height:height}}/>;
     }
 
     if (rankLower.startsWith("champion")) {
-        return <Avatar variant="square" src="/ranks/Badge_8_Champion.webp" sx={{width:width, height:height}}/>;
+        return <Avatar variant="square" src="/ranks/Badge_9_Champion.webp" sx={{width:width, height:height}}/>;
     }
 
     return null;

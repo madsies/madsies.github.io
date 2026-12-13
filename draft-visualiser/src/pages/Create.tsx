@@ -25,9 +25,9 @@ export type Player = {
 };
 
 const Heroes = [
-    "Dva", "Domina", "Doomfist","Hazard","Junker Queen","Mauga","Orisa","Ramattra","Reinhardt","Roadhog","Sigma","Winston","Wrecking Ball","Zarya",
-    "Ashe", "Anran", "Bastion", "Cassidy", "Echo", "Emre", "Freja", "Genji", "Hanzo", "Junkrat", "Mei", "Pharah", "Reaper", "Sierra", "Sojourn", "Soldier 76", "Sombra", "Symmetra", "Torbjorn", "Tracer", "Vendetta", "Venture",  "Widowmaker", "Shion",
-    "Ana", "Baptiste", "Brigitte", "Illari", "Kiriko", "Lifeweaver", "Lucio", "Jetpack Cat", "Juno", "Mercy", "Mizuki", "Moira", "Wuyang", "Zenyatta"
+    "Dmon", "Dva", "Domina", "Doomfist","Hazard","Junker Queen","Mauga","Orisa","Ramattra","Reinhardt","Roadhog","Sigma","Winston","Wrecking Ball","Zarya",
+    "Ashe", "Anran", "Bastion", "Cassidy", "Echo", "Emre", "Freja", "Genji", "Hanzo", "Hudson", "Junkrat", "Mei", "Pharah", "Reaper", "Sierra", "Sojourn", "Soldier 76", "Sombra", "Symmetra", "Torbjorn", "Tracer", "Vendetta", "Venture",  "Widowmaker", "Shion",
+    "Ana", "Baptiste", "Brigitte", "Doctrine", "Illari", "Kiriko", "Lifeweaver", "Lucio", "Jetpack Cat", "Juno", "Mercy", "Mizuki", "Moira", "Wuyang", "Zenyatta"
 ]
 
 const Roles = [
@@ -38,7 +38,8 @@ const SecondaryRoles = [
     "None", "Both", "Damage", "Tank", "Support"
 ]
 
-const Ranks = ["Bronze", "Silver", "Gold", "Platinum", "Diamond 5", "Diamond 4", "Diamond 3", "Diamond 2", "Diamond 1", 
+const Ranks = ["Bronze", "Silver", "Gold", "Platinum",
+            "Emerald 5", "Emerald 4","Emerald 3","Emerald 2","Emerald 1", "Diamond 5", "Diamond 4", "Diamond 3", "Diamond 2", "Diamond 1", 
             "Master 5", "Master 4", "Master 3", "Master 2", "Master 1", "GrandMaster 5", "GrandMaster 4", "GrandMaster 3", "GrandMaster 2", "GrandMaster 1",
             "Champion 5", "Champion 4", "Champion 3", "Champion 2", "Champion 1"];
 
@@ -123,7 +124,7 @@ export const Create = () =>
             flex: 2,
             editable: true,
             type: "singleSelect",
-            valueOptions: ["DoughNotts", "CocoNotts", "HazelNotts", "PeaNotts", "Dream Eaters", "No Team"]
+            valueOptions: ["DoughNotts", "CocoNotts", "BurgNotts",  "AstroNotts", "HazelNotts", "WalNotts", "PeaNotts", "No Team"]
         },
         {
             field: "heroes",
