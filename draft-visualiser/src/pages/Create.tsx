@@ -1,8 +1,8 @@
-import { Autocomplete, Box, Button, Card,  IconButton, TextField, Typography } from "@mui/material"
+import { Autocomplete, Box, Button, Card, IconButton, Tab, Tabs, TextField } from "@mui/material"
 import { DataGrid, type GridColDef } from '@mui/x-data-grid';
 import { useData } from "../shared/DataContext";
 import { Link } from "react-router-dom";
-import { useRef } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 
 type Captain = {
   id: string;
@@ -22,6 +22,71 @@ export type Player = {
   secondaryRoles: string;
   funFact: string;
   rank: string;
+};
+
+const compressImage = (file: File) =>
+    new Promise<string>((resolve, reject) => {
+        const image = new Image();
+        const objectUrl = URL.createObjectURL(file);
+
+        image.onload = () => {
+            const maxDimension = 256;
+            const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(image.width * scale);
+            canvas.height = Math.round(image.height * scale);
+
+            const context = canvas.getContext("2d");
+            if (!context) {
+                URL.revokeObjectURL(objectUrl);
+                reject(new Error("Could not process this image."));
+                return;
+            }
+
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(objectUrl);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+        };
+
+        image.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error("Could not read this image."));
+        };
+
+        image.src = objectUrl;
+    });
+
+const PlayerPictureUpload = ({ onUpload }: { onUpload: (file: File) => Promise<void> }) => {
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+
+        try {
+            await onUpload(file);
+        } catch (error) {
+            console.error("Failed to upload player picture", error);
+            alert(error instanceof Error ? error.message : "Could not upload this image.");
+        } finally {
+            event.target.value = "";
+        }
+    };
+
+    return (
+        <>
+            <input
+                ref={inputRef}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={handleChange}
+            />
+            <Button size="small" onClick={() => inputRef.current?.click()}>
+                Upload
+            </Button>
+        </>
+    );
 };
 
 const Heroes = [
@@ -46,6 +111,7 @@ const Ranks = ["Bronze", "Silver", "Gold", "Platinum",
 export const Create = () =>
 {
     const {captains, setCaptains, players, setPlayers} = useData();
+    const [activeTab, setActiveTab] = useState<"captains" | "players">("captains");
 
     const handleDeleteCaptain = (id: string) => {
         setCaptains((prev: any[]) => prev.filter((c: { id: string; }) => c.id !== id));
@@ -59,7 +125,6 @@ export const Create = () =>
     {
         field: "name",
         headerName: "Name",
-
         flex: 1,
         editable: true,
     },
@@ -113,10 +178,32 @@ export const Create = () =>
         },
         {
             field: "pictureUrl",
-            headerName: "pic",
+            headerName: "Picture URL",
             type: "string",
-            flex: 1,
-            editable:true
+            flex: 2,
+            editable: true,
+            renderCell: (params) =>
+                typeof params.value === "string" && params.value.startsWith("data:image/")
+                    ? "Uploaded image"
+                    : params.value,
+            renderEditCell: (params) => {
+                const isUploadedPicture =
+                    typeof params.value === "string" && params.value.startsWith("data:image/");
+
+                return (
+                    <TextField
+                        variant="standard"
+                        fullWidth
+                        value={isUploadedPicture ? "" : params.value ?? ""}
+                        placeholder={isUploadedPicture ? "Enter URL to replace uploaded image" : "Image URL"}
+                        onChange={(event) => params.api.setEditCellValue({
+                            id: params.id,
+                            field: params.field,
+                            value: event.target.value,
+                        })}
+                    />
+                );
+            }
         },
         {
             field: "team",
@@ -129,7 +216,7 @@ export const Create = () =>
         {
             field: "heroes",
             headerName:"Heroes",
-            flex:3,
+            flex:4,
             editable: true,
             renderEditCell: (params) => {
                 const value = Array.isArray(params.value) ? params.value : [];
@@ -165,7 +252,7 @@ export const Create = () =>
         {
             field:"mainRole",
             headerName:"Main Role",
-            flex:2,
+            flex:1,
             editable:true,
             type:"singleSelect",
             valueOptions:Roles
@@ -181,22 +268,26 @@ export const Create = () =>
         {
             field:"funFact",
             headerName:"Fun Fact",
-            flex:1, 
+            flex:3, 
             editable:true,
             type:"string",
         },
         {
         field: "actions",
         headerName: "",
-        width:20,
+        width:130,
         sortable: false,
         filterable: false,
-        renderCell: (params, ) => {
+        renderCell: (params) => {
             return (
-            <IconButton
-                onClick={() => handleDeletePlayer(params.row.id)}>
-                X
-            </IconButton>
+                <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <PlayerPictureUpload onUpload={(file) => handlePictureUpload(params.row.id, file)} />
+                    <IconButton
+                        aria-label={`Delete ${params.row.name}`}
+                        onClick={() => handleDeletePlayer(params.row.id)}>
+                        X
+                    </IconButton>
+                </Box>
             );
         },
     }
@@ -214,8 +305,18 @@ export const Create = () =>
         setPlayers((prev) =>
             prev.map((row) => (row.id === newRow.id ? newRow : row))
         );
-        console.log(players);
         return newRow;
+    };
+
+    const handlePictureUpload = async (playerId: string, file: File) => {
+        if (!file.type.startsWith("image/")) {
+            throw new Error("Choose an image file.");
+        }
+
+        const pictureUrl = await compressImage(file);
+        setPlayers((prev) =>
+            prev.map((player) => player.id === playerId ? { ...player, pictureUrl } : player)
+        );
     };
 
     const handleExportJson = () => {
@@ -301,11 +402,17 @@ export const Create = () =>
             />
         </Box>
    
-        <Box sx={{display:"flex", flexDirection:"row", maxWidth:"100%", justifyContent:"space-around", gap:2, height:"100%", mx:5}}>
-            
-            {/* Adding Captains */}
-            <Card sx={{width:"30%", p:2, background:"#90e57199"}}>
-                <Typography variant="h6">Captains ({captains.length})</Typography>
+        <Box sx={{ maxWidth: "100%", mx: 5 }}>
+            <Tabs
+                value={activeTab}
+                onChange={(_, value: "captains" | "players") => setActiveTab(value)}
+                aria-label="Manage captains and players"
+            >
+                <Tab value="captains" label={`Captains (${captains.length})`} />
+                <Tab value="players" label={`Players (${players.length})`} />
+            </Tabs>
+
+            {activeTab === "captains" && <Card sx={{ width: "100%", p: 2, background: "#90e57199" }}>
                 <Button
                     onClick={() =>
                         setCaptains((prev: any) => [
@@ -320,14 +427,14 @@ export const Create = () =>
                     Add Captain
                 </Button>
                 <DataGrid
-                    rows={captains}
-                    columns={captainColumns}
-                    processRowUpdate={handleProcessRowUpdate}/>
-        </Card>
+                        rows={captains}
+                        columns={captainColumns}
+                        processRowUpdate={handleProcessRowUpdate}
+                        sx={{ height: "calc(100vh - 260px)", minHeight: 300 }}
+                />
+            </Card>}
 
-            {/* Adding Players */}
-            <Card sx={{width:"65%", background:"#fe93bc99", p:2 }}>
-                <Typography variant="h6">Players ({players.length})</Typography>
+            {activeTab === "players" && <Card sx={{ width: "100%", background: "#fe93bc99", p: 2 }}>
                  <Button
                     onClick={() =>
                         setPlayers((prev: any) => [
@@ -345,8 +452,13 @@ export const Create = () =>
                         },])}>
                     Add Player
                 </Button>
-                <DataGrid rows={players} columns={playerColumns} processRowUpdate={handleProcessRowUpdatePlayer}/>
-            </Card>
+                <DataGrid
+                    rows={players}
+                    columns={playerColumns}
+                    processRowUpdate={handleProcessRowUpdatePlayer}
+                    sx={{ height: "calc(100vh - 260px)", minHeight: 300 }}
+                />
+            </Card>}
         </Box>
          </>
     )
