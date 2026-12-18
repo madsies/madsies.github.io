@@ -44,7 +44,7 @@ export const PlayerCard = ({name, pictureUrl, team, role, secondary, heroes, ran
             <Box sx={{display:"flex", justifyContent:"space-between", m:1}}>
                 {heroes.map((hero) =>
                 (
-                    <PlayerHero hero={hero}/>
+                    <PlayerHero hero={hero} count={heroes.length}/>
                 ))}
             </Box>
             <Divider/>
