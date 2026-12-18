@@ -6,7 +6,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
     <Box
       sx={{
         width: "100%",
-        minHeight: "100vh",
+        height: "100vh",
         display: "flex",
         flexDirection: "column",
         overflowX: "hidden",
@@ -22,6 +22,7 @@ export const Layout = ({ children }: { children?: React.ReactNode }) => {
       <Box
         sx={{
           flex: 1,
+          minHeight: 0,
           width: "100%",
           maxWidth: "1750px",
           mx: "auto",

@@ -17,6 +17,9 @@ interface PlayerCardProps
     large?: boolean;
 }
 
+const getFactFontSize = (text: string) =>
+    `${Math.max(10, Math.min(14, (14 * 150) / Math.max(text.length, 150)))}px`;
+
 export const PlayerCard = ({name, pictureUrl, team, role, secondary, heroes, rank, fact, large}:PlayerCardProps) =>
 {
     return (
@@ -45,7 +48,13 @@ export const PlayerCard = ({name, pictureUrl, team, role, secondary, heroes, ran
                 ))}
             </Box>
             <Divider/>
-            <Typography variant="subtitle2" textAlign={"center"} paddingTop={1} paddingX={1}>
+            <Typography
+                variant="subtitle2"
+                textAlign={"center"}
+                paddingTop={1}
+                paddingX={1}
+                sx={{ fontSize: getFactFontSize(fact), overflowWrap: "anywhere" }}
+            >
                 {fact}
             </Typography>
             
